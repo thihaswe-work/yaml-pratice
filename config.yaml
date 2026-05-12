@@ -1,0 +1,40 @@
+# config.yaml
+# Main YAML configuration using values from .env and multiple .txt files
+
+app:
+  name: ${APP_NAME}
+  env: ${APP_ENV}
+  debug: ${APP_DEBUG}
+  url: ${APP_URL}
+
+database:
+  host: ${DB_HOST}
+  port: ${DB_PORT}
+  name: ${DB_DATABASE}
+  username: ${DB_USERNAME}
+  password: ${DB_PASSWORD}
+
+api:
+  key: ${API_KEY}
+  secret: ${API_SECRET}
+  endpoint: ${API_URL}
+
+mail:
+  host: ${MAIL_HOST}
+  port: ${MAIL_PORT}
+  username: ${MAIL_USERNAME}
+  password: ${MAIL_PASSWORD}
+
+security:
+  jwt_secret: ${JWT_SECRET}
+  ssl_cert: !include ./secrets/ssl_cert.txt
+  ssl_key: !include ./secrets/ssl_key.txt
+  private_key: !include ./secrets/private_key.txt
+
+messages:
+  welcome: !include ./texts/welcome_message.txt
+  terms: !include ./texts/terms.txt
+
+logging:
+  level: ${LOG_LEVEL}
+  file_path: !include ./config/log_path.txt
